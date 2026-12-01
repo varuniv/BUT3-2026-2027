@@ -1,0 +1,5 @@
+/home/iut45/Etudiants/o22306517/Documents/BUT3-2026-2027/TDDepart/b/CMakeFiles/td.dir
+/home/iut45/Etudiants/o22306517/Documents/BUT3-2026-2027/TDDepart/b/CMakeFiles/check.dir
+/home/iut45/Etudiants/o22306517/Documents/BUT3-2026-2027/TDDepart/b/CMakeFiles/test.dir
+/home/iut45/Etudiants/o22306517/Documents/BUT3-2026-2027/TDDepart/b/CMakeFiles/edit_cache.dir
+/home/iut45/Etudiants/o22306517/Documents/BUT3-2026-2027/TDDepart/b/CMakeFiles/rebuild_cache.dir
