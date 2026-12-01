@@ -49,25 +49,32 @@ def prodMatMat(MatA, MatB ):
    ( (B11,B12), (B21, B22) ) = MatB
 
    return ( (a11*B11+a12* B21 , a11*B12+a12* B22 ), ( a21*B11+a22* B21 , a21*B12+a22* B22 ) )
+
+
+def compose(points,triangles):
+  liste_point=[]
+  colors=("blue","red","green","purple","yellow","white","coral","darkblue")
+  for i in range(0,len(triangles)//3):
+      print(triangles[3*i],triangles[3*i+1],triangles[3*i+2])
+      dessin.add(dessin.polygon((points[triangles[3*i]],points[triangles[3*i+1]],points[triangles[3*i+2]]), fill=colors[(i%(len(colors)*1))//1],  opacity=0.5,stroke='black'))
+
                     
-dessin = svgwrite.Drawing('question8.svg', size=(1000,800))
+dessin = svgwrite.Drawing('cat_5.svg', size=(1000,800))
 
 carre=[(100,100),(100,-100),(-100,-100),(-100,100)]
 
 trans=(300,300)
 
-angle = 7*pi/36
+angle = pi/4
 coef = 0.5
 
 aux=100
-points=[(aux, aux),(-aux, aux),(-aux, -aux),(aux, -aux)]
-triangles=[0,1,2,0,2,3]
+point_chat = [ (-100, -70), (-100, 0),(-50, 0), (0, -30), (50, 0), (100, 0), (100, -70), (0, 50),]
+triangles_chat = [0, 1, 2, 2, 3, 4, 4, 5, 6, 1, 5, 7]
 
-
-i=0
-dessin.add(dessin.polygon((points[triangles[3*i]],points[triangles[3*i+1]],points[triangles[3*i+2]]), fill='blue',  opacity=0.5,stroke='black'))
-i=1
-dessin.add(dessin.polygon((points[triangles[3*i]],points[triangles[3*i+1]],points[triangles[3*i+2]]), fill='blue',  opacity=0.5,stroke='black'))
+for i in range(0,5): 
+  point_chat = [rotation(translater(prodMatVect(Matdilatation(coef+i**0.5),p),trans),angle) for p in point_chat]
+  compose(point_chat,triangles_chat)
 
 
 dessin.save()
