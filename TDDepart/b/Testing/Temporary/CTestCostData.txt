@@ -1,2 +1,2 @@
-SimpleTest 46 2.66149
+SimpleTest 69 0.0596048
 ---

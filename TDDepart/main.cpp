@@ -51,11 +51,26 @@ void display()
   // L'origine du repère est déplacée à -5 suivant l'axe z.
   view = glm::translate( glm::mat4( 1.0f ) , glm::vec3( 0.0f, 0.0f, -5.0f ) );
 
-  glm::mat4 M1 = glm::rotate(view, glm::radians( r ), glm::vec3( 1.0f, 1.0f, 0.0f ) );
+  glm::mat4 M1 = glm::rotate(view, glm::radians( r ), glm::vec3( 0.0f, 1.0f, 0.0f ) );
 
   glm::mat4 M2 = glm::rotate(view, glm::radians( r ), glm::vec3( 0.0f, 1.0f, 0.0f ) );
   M2 = glm::translate(M2, glm::vec3( 1.5f, 0.0f, 0.0f ) );
-  M2 = glm::rotate(M2, glm::radians( r ), glm::vec3( 0.0f, 1.0f, 1.0f ) );
+
+  glm::mat4 M3 = glm::translate(view, glm::vec3( 0.0f, 2.0f, 2.0f ) );
+
+  glm::mat4 M4 = glm::translate(view, glm::vec3( 0.0f, 2.0f, 2.0f ) );
+  M4 = glm::rotate(M4, glm::radians( r ), glm::vec3( 0.0f, 1.0f, 0.0f ) );
+  M4 = glm::scale(M4, glm::vec3( 0.5f, 0.5f, 0.5f ) );
+  M4 = glm::translate(M4, glm::vec3( 0.0f, 0.0f, 4.0f ) );
+  M4 = glm::rotate(M4, glm::radians( r ), glm::vec3( 0.0f, 1.0f, 0.0f ) );
+
+  glm::mat4 M5 = glm::translate(view, glm::vec3( 0.0f, 2.0f, 2.0f ) );
+  M5 = glm::rotate(M5, glm::radians( r ), glm::vec3( 1.0f, 0.0f, 0.0f ) );
+  M5 = glm::scale(M5, glm::vec3( 0.5f, 0.5f, 0.5f ) );
+  M5 = glm::translate(M5, glm::vec3( 0.0f, 2.0f, 2.0f ) );
+  M5 = glm::rotate(M5, glm::radians( r ), glm::vec3( 1.0f, 0.0f, 0.0f ) );
+
+
   // Calcul de la matrice mvp.
   mvp = proj * view * M1;
 
@@ -67,6 +82,19 @@ void display()
   glDrawElements( GL_TRIANGLES, 36, GL_UNSIGNED_SHORT, 0 );
 
   mvp = proj * view * M2;
+  glUniformMatrix4fv( mvpid , 1, GL_FALSE, &mvp[0][0]);
+  glDrawElements( GL_TRIANGLES, 36, GL_UNSIGNED_SHORT, 0 );
+
+  mvp = proj * view * M3;
+  glUniformMatrix4fv( mvpid , 1, GL_FALSE, &mvp[0][0]);
+  glDrawElements( GL_TRIANGLES, 36, GL_UNSIGNED_SHORT, 0 );
+
+
+  mvp = proj * view * M4;
+  glUniformMatrix4fv( mvpid , 1, GL_FALSE, &mvp[0][0]);
+  glDrawElements( GL_TRIANGLES, 36, GL_UNSIGNED_SHORT, 0 );
+
+  mvp = proj * view * M5;
   glUniformMatrix4fv( mvpid , 1, GL_FALSE, &mvp[0][0]);
   glDrawElements( GL_TRIANGLES, 36, GL_UNSIGNED_SHORT, 0 );
 
