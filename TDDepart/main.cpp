@@ -51,16 +51,23 @@ void display()
   // L'origine du repère est déplacée à -5 suivant l'axe z.
   view = glm::translate( glm::mat4( 1.0f ) , glm::vec3( 0.0f, 0.0f, -5.0f ) );
 
-  view = glm::rotate(view, glm::radians( r ), glm::vec3( 1.0f, 1.0f, 0.0f ) );
+  glm::mat4 M1 = glm::rotate(view, glm::radians( r ), glm::vec3( 1.0f, 1.0f, 0.0f ) );
 
+  glm::mat4 M2 = glm::rotate(view, glm::radians( r ), glm::vec3( 0.0f, 1.0f, 0.0f ) );
+  M2 = glm::translate(M2, glm::vec3( 1.5f, 0.0f, 0.0f ) );
+  M2 = glm::rotate(M2, glm::radians( r ), glm::vec3( 0.0f, 1.0f, 1.0f ) );
   // Calcul de la matrice mvp.
-  mvp = proj * view;
+  mvp = proj * view * M1;
 
   // Passage de la matrice mvp au shader (envoi vers la carte graphique).
   glUniformMatrix4fv( mvpid , 1, GL_FALSE, &mvp[0][0]);
 
   // Dessin de 1 triangle à partir de 3 indices.
   glBindVertexArray( vaoids[ 0 ] );
+  glDrawElements( GL_TRIANGLES, 36, GL_UNSIGNED_SHORT, 0 );
+
+  mvp = proj * view * M2;
+  glUniformMatrix4fv( mvpid , 1, GL_FALSE, &mvp[0][0]);
   glDrawElements( GL_TRIANGLES, 36, GL_UNSIGNED_SHORT, 0 );
 
   glutSwapBuffers();
@@ -212,7 +219,7 @@ void initShaders()
 void idle()
 {
   // Incrémentation de l'angle de rotation.
-  r >= 360.0f ? r = 0.0f : r += 9.0f;
+  r >= 360.0f ? r = 0.0f : r += 3.0f;
   // Ré-affichage de la scène.
   glutPostRedisplay();
 }
