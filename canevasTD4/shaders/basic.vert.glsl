@@ -8,9 +8,11 @@ uniform mat4 mvp;
 // in indique que la variable est fournie en entrée pour chaque point
 // chaque point possède une position 3D
 in vec3 in_pos;
+out vec3 color;
 
 void main(void)
 {
+  color = vec3( in_pos.x, in_pos.y, in_pos.z );
   if (in_pos.x > 0.0) {
       gl_Position = mvp * vec4( in_pos + vec3(1.0, 0.0, 0.0) , 1.0 );
   }
