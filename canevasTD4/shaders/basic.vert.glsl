@@ -12,5 +12,5 @@ in vec3 in_pos;
 void main(void)
 {
   // calcul de la position du point une fois toutes les transformations appliquées
-  gl_Position = mvp * vec4( in_pos, 1.0 );
+  gl_Position = mvp * vec4( in_pos *2 , 1.0 );
 }

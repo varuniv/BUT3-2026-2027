@@ -1,18 +1,18 @@
-Start testing: Dec 08 15:49 CET
+Start testing: Dec 09 10:19 CET
 ----------------------------------------------------------
 1/1 Testing: SimpleTest
 1/1 Test: SimpleTest
 Command: "/home/iut45/Etudiants/o22306517/Documents/BUT3-2026-2027/canevasTD4/BUILD/td"
 Directory: /home/iut45/Etudiants/o22306517/Documents/BUT3-2026-2027/canevasTD4/BUILD
-"SimpleTest" start time: Dec 08 15:49 CET
+"SimpleTest" start time: Dec 09 10:19 CET
 Output:
 ----------------------------------------------------------
 <end of output>
-Test time =  16.83 sec
+Test time = 122.14 sec
 ----------------------------------------------------------
 Test Passed.
-"SimpleTest" end time: Dec 08 15:49 CET
-"SimpleTest" time elapsed: 00:00:16
+"SimpleTest" end time: Dec 09 10:21 CET
+"SimpleTest" time elapsed: 00:02:02
 ----------------------------------------------------------
 
-End testing: Dec 08 15:49 CET
+End testing: Dec 09 10:21 CET
